@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Insta-like Mobile UI Prototype</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #111111;
+      --muted: #777;
+      --line: #eaeaea;
+      --accent: #ff2d55;
+      --ring1: #feda75;
+      --ring2: #fa7e1e;
+      --ring3: #d62976;
+      --ring4: #962fbf;
+      --ring5: #4f5bd5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", Apple SD Gothic Neo, sans-serif;
+    }
+    .app {
+      max-width: 480px; margin: 0 auto; min-height: 100svh; display: grid; grid-template-rows: auto auto 1fr auto;
+      border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+    }
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 10; background: var(--bg);
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--line);
+    }
+    .header .title { font-weight: 700; font-size: 18px; }
+    .icon-btn { background: transparent; border: 0; padding: 6px; cursor: pointer; }
+    .icon { width: 24px; height: 24px; display: inline-block; }
+    /* Stories */
+    .stories {
+      display: flex; gap: 12px; overflow-x: auto; padding: 10px 12px; border-bottom: 1px solid var(--line);
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .stories::-webkit-scrollbar { display: none; }
+    .story {
+      flex: 0 0 auto; width: 70px; text-align: center;
+    }
+    .ring {
+      width: 60px; height: 60px; border-radius: 50%;
+      padding: 2px; background: conic-gradient(var(--ring1), var(--ring2), var(--ring3), var(--ring4), var(--ring5));
+      display: grid; place-items: center;
+    }
+    .ring .avatar {
+      width: 56px; height: 56px; border-radius: 50%; background: #ddd; overflow: hidden; border: 2px solid #fff;
+    }
+    .story .name {
+      margin-top: 6px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    /* Feed */
+    .feed { display: grid; gap: 18px; padding-bottom: 60px; }
+    .post { border-bottom: 1px solid var(--line); }
+    .post-header {
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;
+    }
+    .post-user { display: flex; align-items: center; gap: 10px; }
+    .post-user .avatar { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: #ddd; }
+    .post-user .meta { display: grid; }
+    .post-user .meta .username { font-weight: 600; }
+    .post-user .meta .location { font-size: 12px; color: var(--muted); }
+    .post-media {
+      width: 100%; background: #fafafa; aspect-ratio: 1/1; display: block; object-fit: cover;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .post-actions {
+      display: flex; align-items: center; justify-content: space-between; padding: 8px 8px;
+    }
+    .left-actions, .right-actions { display: flex; align-items: center; gap: 8px; }
+    .likes, .caption, .comments, .time {
+      padding: 0 12px;
+    }
+    .likes { font-weight: 600; margin-top: 4px; }
+    .caption { margin-top: 6px; }
+    .caption .user { font-weight: 600; margin-right: 4px; }
+    .comments { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .time { color: var(--muted); font-size: 11px; margin: 8px 0 12px; letter-spacing: .2px; }
+    .add-comment {
+      display: flex; align-items: center; gap: 8px; padding: 8px 12px 12px;
+    }
+    .add-comment input {
+      flex: 1; border: 0; background: #f5f5f5; padding: 10px 12px; border-radius: 18px; outline: none;
+    }
+    .add-comment button {
+      border: 0; background: transparent; color: #0095f6; font-weight: 600; cursor: pointer;
+    }
+    /* Bottom Nav */
+    .nav {
+      position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 0;
+    }
+    .nav .icon-btn { display: grid; place-items: center; }
+    @media (min-width: 481px) {
+      .app { border-radius: 12px; overflow: clip; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <div class="header">
+      <button class="icon-btn" aria-label="camera">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7a2 2 0 0 1 2-2h2l1-2h6l1 2h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+      <div class="title">Insta Prototype</div>
+      <div>
+        <button class="icon-btn" aria-label="activity">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 
